@@ -1,0 +1,1 @@
+{ "name": "iotex-rpc-probe", "version": "0.1.0", "description": "Read-only health and capability check for public IoTeX RPC endpoints", "type": "module", "license": "MIT", "bin": { "iotex-rpc-probe": "src/cli.mjs" }, "engines": { "node": ">=22" }, "scripts": { "test": "node --test test/probe.test.mjs", "check": "node src/cli.mjs check" } }

@@ -1,0 +1,27 @@
+{
+  "source": "https://docs.iotex.io/blockchain/build/web3-development/rpc-endpoints",
+  "networks": {
+    "mainnet": {
+      "chainId": 4689,
+      "endpoints": [
+        { "url": "https://babel-api.mainnet.iotex.io", "provider": "IoTeX Foundation", "listedAs": "full" },
+        { "url": "wss://babel-api.mainnet.iotex.io/ws", "provider": "IoTeX Foundation", "listedAs": "full" },
+        { "url": "https://babel-api.mainnet.iotex.one", "provider": "IoTeX Foundation", "listedAs": "full" },
+        { "url": "https://babel-api.fastblocks.io", "provider": "Fastblocks", "listedAs": "full" },
+        { "url": "https://rpc.ankr.com/iotex", "provider": "Ankr", "listedAs": "full" },
+        { "url": "https://4689.rpc.thirdweb.com", "provider": "Thirdweb", "listedAs": "full" },
+        { "url": "https://archive-mainnet.iotex.io", "provider": "IoTeX Foundation", "listedAs": "archive" }
+      ]
+    },
+    "testnet": {
+      "chainId": 4690,
+      "endpoints": [
+        { "url": "https://babel-api.testnet.iotex.io", "provider": "IoTeX Foundation", "listedAs": "full" },
+        { "url": "wss://babel-api.testnet.iotex.io/ws", "provider": "IoTeX Foundation", "listedAs": "full" },
+        { "url": "https://babel-api.testnet.iotex.one", "provider": "IoTeX Foundation", "listedAs": "full" },
+        { "url": "wss://babel-api.testnet.iotex.one/wss", "provider": "IoTeX Foundation", "listedAs": "full", "note": "docs print this with an https:// scheme but label it WSS" },
+        { "url": "https://archive-testnet.iotex.io", "provider": "IoTeX Foundation", "listedAs": "archive" }
+      ]
+    }
+  }
+}
