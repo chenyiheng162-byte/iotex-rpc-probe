@@ -1,8 +1,15 @@
 {
   "source": "https://docs.iotex.io/blockchain/build/web3-development/rpc-endpoints",
+  "ioidSource": "https://github.com/iotexproject/ioID-contracts#deployment",
   "networks": {
     "mainnet": {
       "chainId": 4689,
+      "ioid": {
+        "project": "0xA596800891e6a95Bf737404411ef529c1F377b4e",
+        "ioIDStore": "0xa822Fd390e8eD3FEC80Bd26c77DD036935463b5E",
+        "ioID": "0x1FCB980eD0287777ab05ADc93012332e11300e54",
+        "ioIDRegistry": "0x04e4655Cf258EC802D17c23ec6112Ef7d97Fa2aF"
+      },
       "endpoints": [
         { "url": "https://babel-api.mainnet.iotex.io", "provider": "IoTeX Foundation", "listedAs": "full" },
         { "url": "wss://babel-api.mainnet.iotex.io/ws", "provider": "IoTeX Foundation", "listedAs": "full" },
@@ -15,6 +22,12 @@
     },
     "testnet": {
       "chainId": 4690,
+      "ioid": {
+        "project": "0xf07336E1c77319B4e740b666eb0C2B19D11fc14F",
+        "ioIDStore": "0x60cac5CE11cb2F98bF179BE5fd3D801C3D5DBfF2",
+        "ioID": "0x45Ce3E6f526e597628c73B731a3e9Af7Fc32f5b7",
+        "ioIDRegistry": "0x0A7e595C7889dF3652A19aF52C18377bF17e027D"
+      },
       "endpoints": [
         { "url": "https://babel-api.testnet.iotex.io", "provider": "IoTeX Foundation", "listedAs": "full" },
         { "url": "wss://babel-api.testnet.iotex.io/ws", "provider": "IoTeX Foundation", "listedAs": "full" },

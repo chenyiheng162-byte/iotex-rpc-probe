@@ -50,10 +50,11 @@ function wsCall(url, method, params, timeout) {
 export const call = (url, method, params = [], timeout = 12000) =>
   (url.startsWith('ws') ? wsCall : httpCall)(url, method, params, timeout);
 
-const hex = (n) => '0x' + n.toString(16);
+export const hex = (n) => '0x' + n.toString(16);
 const ZERO = '0x0000000000000000000000000000000000000000';
 const QUIET = '0x0000000000000000000000000000000000000001';
-export const LOG_RANGES = [100, 1000, 5000, 10000];
+// A range is toBlock - fromBlock, which is how IoTeX nodes count it.
+export const LOG_RANGES = [100, 1000, 2000, 5000, 10000];
 
 // true / false when the node answered the question, null when it did not.
 async function ask(fn, noKinds) {
@@ -61,7 +62,7 @@ async function ask(fn, noKinds) {
   catch (e) { return noKinds.includes(e.kind) ? { value: false, why: e.message } : { value: null, why: `${e.kind}: ${e.message}` }; }
 }
 
-export async function probe(ep, chainId, { timeout = 12000, now = () => Date.now() } = {}) {
+export async function probe(ep, chainId, { timeout = 12000, now = () => Date.now(), state = true, logRanges = LOG_RANGES, exact = false, pauseMs = 1000 } = {}) {
   const out = { url: ep.url, provider: ep.provider, listedAs: ep.listedAs, up: false, notes: [] };
   const rpc = (m, p) => call(ep.url, m, p, timeout);
   const t0 = performance.now();
@@ -76,20 +77,31 @@ export async function probe(ep, chainId, { timeout = 12000, now = () => Date.now
     out.up = true;
   } catch (e) { out.notes.push(`${e.kind ?? 'error'}: ${e.message}`); return out; }
 
-  // Ask for state half way back in the chain: an archive node has it, a pruned one does not.
-  const old = Math.floor(out.head / 2);
-  const st = await ask(() => rpc('eth_getBalance', [ZERO, hex(old)]), ['pruned']);
-  out.archive = st.value;
-  if (st.why) out.notes.push(`state at block ${old}: ${st.why}`);
+  if (state) {
+    // Ask for state half way back in the chain: an archive node has it, a pruned one does not.
+    const old = Math.floor(out.head / 2);
+    const st = await ask(() => rpc('eth_getBalance', [ZERO, hex(old)]), ['pruned']);
+    out.archive = st.value;
+    if (st.why) out.notes.push(`state at block ${old}: ${st.why}`);
+  }
 
   out.maxLogRange = null;
-  for (const r of LOG_RANGES) {
+  const logs = (r) => ask(() => rpc('eth_getLogs', [{ fromBlock: hex(out.head - r), toBlock: hex(out.head), address: QUIET }]), ['range']);
+  for (const r of logRanges) {
     if (r > out.head) break;
-    const g = await ask(() => rpc('eth_getLogs', [{ fromBlock: hex(out.head - r), toBlock: hex(out.head), address: QUIET }]), ['range']);
+    const g = await logs(r);
     if (g.value) { out.maxLogRange = r; continue; }
     out.logRangeStop = { range: r, refused: g.value === false };
     if (g.value === null) out.notes.push(`eth_getLogs over ${r} blocks: ${g.why}`);
     break;
+  }
+  // Narrow the gap between the last accepted and first refused range down to one block.
+  while (exact && out.maxLogRange != null && out.logRangeStop?.refused && out.logRangeStop.range - out.maxLogRange > 1) {
+    const mid = Math.floor((out.maxLogRange + out.logRangeStop.range) / 2);
+    await new Promise((r) => setTimeout(r, pauseMs)); // public endpoints rate-limit bursts
+    const g = await logs(mid);
+    if (g.value === null) { out.notes.push(`eth_getLogs over ${mid} blocks: ${g.why}`); break; }
+    if (g.value) out.maxLogRange = mid; else out.logRangeStop = { range: mid, refused: true };
   }
   return out;
 }

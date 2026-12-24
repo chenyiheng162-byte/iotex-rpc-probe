@@ -1,0 +1,38 @@
+Run 2026-12-24T00:41Z
+
+$ node src/cli.mjs device 0xbfd217a0c31d9f2d4c829fdf4f17b8cd782f467e
+asked https://4689.rpc.thirdweb.com and https://babel-api.mainnet.iotex.io at block 55783335
+registered true
+did        did:io:0xbfd217a0c31d9f2d4c829fdf4f17b8cd782f467e
+ioID       2
+owner      0xc1d26b1b104e356749b7d9efcbd810b34dbe3454
+wallet     0xafb22b165faceadedd778b88baceeb715dff3ba9
+projectId  2
+project    First Mainnet Project
+
+$ node src/cli.mjs projects
+23 projects at block 55783337, from https://babel-api.mainnet.iotex.io
+   id   applied activated registered  name
+   23         0         0          0  flo
+   22         0         0          0  DumeWeatherVentures
+   21         0         0          0  hello
+   20         0         0          0  redneckbob
+   19       799       187        187  Nubila
+   18         1         0          0  gauge test
+   17         4         3          3  qualoo
+   16         0         0          0  myproject_5
+   15         0         0          0  myproject_7
+   14         0         0          0  test project
+   13         1         1          1  AMOR0313
+   12         0         0          0  umproject002
+   11         0         0          0  myProject001
+   10         2         0          0  RecycleFarm
+    9      1000       985        985  GEO-Pulse
+    8         1         0          0  X3LTEST
+    7         3         2          2  RecycleFarm test project
+    6      1000        21         21  Envirobloq Pebble
+    5      1801      1493       1493  WatchX_IoTex_Mining
+    4         0         0          0  WatchX_IoTex_Mining_test
+    3     10000      9510       9510  Network3
+    2        11         8          8  First Mainnet Project
+    1        11         1          1  DePoW

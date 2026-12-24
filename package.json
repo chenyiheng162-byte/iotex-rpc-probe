@@ -1,1 +1,21 @@
-{ "name": "iotex-rpc-probe", "version": "0.1.0", "description": "Read-only health and capability check for public IoTeX RPC endpoints", "type": "module", "license": "MIT", "bin": { "iotex-rpc-probe": "src/cli.mjs" }, "engines": { "node": ">=22" }, "scripts": { "test": "node --test test/probe.test.mjs", "check": "node src/cli.mjs check" } }
+{
+  "name": "iotex-rpc-probe",
+  "version": "0.1.0",
+  "description": "Read-only IoTeX RPC endpoint checks and cross-checked ioID device lookups",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "iotex-rpc-probe": "src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/probe.test.mjs",
+    "check": "node src/cli.mjs check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chenyiheng162-byte/iotex-rpc-probe.git"
+  }
+}
